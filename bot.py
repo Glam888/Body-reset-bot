@@ -8,7 +8,7 @@ from telegram import Update
 from telegram.ext import Application, CommandHandler, MessageHandler, filters, ContextTypes
 
 TELEGRAM_TOKEN = "8818293599:AAHeqjSP6peZV8m7JPGGc2BClemkqQkFPHE"
-ANTHROPIC_API_KEY = os.environ.get("ANTHROPIC_API_KEY", "")
+ANTHROPIC_API_KEY = os.environ.get("ANTHROPIC_API_KEY", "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")
 DATA_FILE = "user_data.json"
 logging.basicConfig(level=logging.INFO)
 log = logging.getLogger(__name__)
@@ -34,7 +34,7 @@ def get_user(data, uid):
 def ai_reply(user_message, context_info=""):
     try:
         client = anthropic.Anthropic(api_key=ANTHROPIC_API_KEY)
-        msg = client.messages.create(model="claude-sonnet-4-20250514",max_tokens=300,system="Чи бол GLAM RESET програмын AI wellness coach. Монгол хэлээр ярина. Тодорхой, дэмжигч байна. 3-5 өгүүлбэр.",messages=[{"role":"user","content":f"{context_info}\nХэрэглэгч: {user_message}"}])
+        msg = client.messages.create(model="claude-haiku-4-5",max_tokens=300,system="Чи бол GLAM RESET програмын AI wellness coach. Монгол хэлээр ярина. Тодорхой, дэмжигч байна. 3-5 өгүүлбэр.",messages=[{"role":"user","content":f"{context_info}\nХэрэглэгч: {user_message}"}])
         return msg.content[0].text
     except Exception as e:
         log.error(f"AI error: {e}")
